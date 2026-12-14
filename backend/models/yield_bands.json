@@ -1,0 +1,86 @@
+{
+    "Barley": {
+        "low_max": 1000.0,
+        "medium_max": 1533.4014000000006
+    },
+    "Castor": {
+        "low_max": 375.0,
+        "medium_max": 727.27
+    },
+    "Chickpea": {
+        "low_max": 527.1255,
+        "medium_max": 805.966
+    },
+    "Cotton": {
+        "low_max": 150.0,
+        "medium_max": 276.2574
+    },
+    "Finger Millet": {
+        "low_max": 693.2998,
+        "medium_max": 1022.1458000000003
+    },
+    "Groundnut": {
+        "low_max": 750.0,
+        "medium_max": 1041.67
+    },
+    "Linseed": {
+        "low_max": 263.16,
+        "medium_max": 428.57
+    },
+    "Maize": {
+        "low_max": 1000.0,
+        "medium_max": 1600.0
+    },
+    "Minor Pulses": {
+        "low_max": 334.25100000000003,
+        "medium_max": 545.6289
+    },
+    "Pearl Millet": {
+        "low_max": 500.0,
+        "medium_max": 964.9139
+    },
+    "Pigeonpea": {
+        "low_max": 545.4920000000001,
+        "medium_max": 835.7360000000001
+    },
+    "Rapeseed & Mustard": {
+        "low_max": 459.46,
+        "medium_max": 773.9962
+    },
+    "Rice": {
+        "low_max": 1006.838,
+        "medium_max": 1824.3919999999998
+    },
+    "Safflower": {
+        "low_max": 333.33,
+        "medium_max": 522.085
+    },
+    "Sesamum": {
+        "low_max": 200.0,
+        "medium_max": 337.2499
+    },
+    "Sorghum (Kharif)": {
+        "low_max": 583.33,
+        "medium_max": 972.1858000000001
+    },
+    "Sorghum (Rabi)": {
+        "low_max": 563.9745,
+        "medium_max": 893.5110000000006
+    },
+    "Soybean": {
+        "low_max": 727.27,
+        "medium_max": 1011.3178000000001
+    },
+    "Sugarcane": {
+        "low_max": 3952.3496,
+        "medium_max": 6261.206800000001
+    },
+    "Sunflower": {
+        "low_max": 567.5004000000001,
+        "medium_max": 1000.0
+    },
+    "Wheat": {
+        "low_max": 1164.4116000000001,
+        "medium_max": 1948.3253
+    }
+}

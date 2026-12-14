@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c2a">
+    <meta name="description" content="AgriPredictAI - AI-powered crop yield prediction and improvement recommendations.">
+
+    <title>AgriPredictAI | Smart Agriculture</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">🌱</span>
+            <span>AgriPredict<span class="brand-highlight">AI</span></span>
+        </a>
+
+        <nav class="navigation">
+            <a class="active" href="#dashboard">Dashboard</a>
+            <a href="#prediction">Prediction</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            AI System
+        </div>
+    </header>
+
+    <main class="container" id="dashboard">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">INTELLIGENT FARMING PLATFORM</span>
+                <h1>Grow Smarter.<br><span>Harvest Better.</span></h1>
+                <p>
+                    Predict crop yields using machine learning and discover
+                    data-driven ways to improve agricultural productivity.
+                </p>
+                <a href="#prediction" class="primary-button">Start Prediction →</a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-circle">
+                    <span>🌾</span>
+                </div>
+                <div class="floating-card">
+                    <span>✦</span>
+                    <div>
+                        <strong>AI Powered</strong>
+                        <small>Crop Intelligence</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR AGRICULTURAL INTELLIGENCE</span>
+                <h2>Prediction Dashboard</h2>
+                <p>Machine learning insights for smarter farming decisions.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-icon">🤖</span>
+                <p>AI Model</p>
+                <h3 id="modelName">Loading...</h3>
+                <small>Prediction engine</small>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">📊</span>
+                <p>Model Accuracy (R²)</p>
+                <h3 id="modelAccuracy">--</h3>
+                <small>Chronological test evaluation</small>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">🌿</span>
+                <p>Supported Crops</p>
+                <h3 id="cropCount">--</h3>
+                <small>Available crop categories</small>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">⚡</span>
+                <p>API Status</p>
+                <h3 id="apiStatus">Checking...</h3>
+                <small>Backend connection</small>
+            </article>
+        </section>
+
+        <section class="prediction-section" id="prediction">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MACHINE LEARNING ENGINE</span>
+                    <h2>Crop Yield Prediction</h2>
+                    <p>Enter your farm conditions to estimate crop yield.</p>
+                </div>
+            </div>
+
+            <form id="predictionForm">
+
+                <div class="form-section">
+                    <h3><span>🌱</span> Crop & Location Information</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Crop Type
+                            <select name="Crop" id="cropSelect" required>
+                                <option value="">Loading crops...</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Region
+                            <select name="Region" id="regionSelect" required>
+                                <option value="">Loading regions...</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Season
+                            <select name="Season" required>
+                                <option value="Kharif">Kharif</option>
+                                <option value="Rabi">Rabi</option>
+                                <option value="Whole Year">Whole Year</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Soil Type
+                            <select name="Soil Type" id="soilSelect" required>
+                                <option value="">Loading soil types...</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Year
+                            <input type="number" name="Year" min="1966" max="2050" value="2026" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span>🧪</span> Soil Nutrients & pH</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Nitrogen (N)
+                            <input type="number" name="Nitrogen" step="any" min="0" placeholder="Enter nitrogen" required>
+                        </label>
+
+                        <label>
+                            Phosphorus (P)
+                            <input type="number" name="Phosphorus" step="any" min="0" placeholder="Enter phosphorus" required>
+                        </label>
+
+                        <label>
+                            Potassium (K)
+                            <input type="number" name="Potassium" step="any" min="0" placeholder="Enter potassium" required>
+                        </label>
+
+                        <label>
+                            Soil pH
+                            <input type="number" name="pH" step="any" min="0" max="14" placeholder="Example: 6.5" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span>🌦️</span> Weather Conditions</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Temperature (°C)
+                            <input type="number" name="Temperature" step="any" placeholder="Temperature" required>
+                        </label>
+
+                        <label>
+                            Rainfall
+                            <input type="number" name="Rainfall" step="any" min="0" placeholder="Rainfall" required>
+                        </label>
+
+                        <label>
+                            Humidity (%)
+                            <input type="number" name="Humidity" step="any" min="0" max="100" placeholder="Humidity" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span>🚜</span> Agricultural Inputs</h3>
+
+                    <div class="form-grid">
+                        <label>
+                            Fertilizer
+                            <input type="number" name="Fertilizer" step="any" min="0" placeholder="Fertilizer input" required>
+                        </label>
+
+                        <label>
+                            Pesticide
+                            <input type="number" name="Pesticide" step="any" min="0" placeholder="Pesticide input" required>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="formError" class="message error-message" hidden></div>
+
+                <button type="submit" class="primary-button submit-button" id="predictButton">
+                    <span>✨</span> Predict Crop Yield
+                </button>
+            </form>
+        </section>
+
+        <section class="result-section" id="resultSection" hidden>
+            <span class="eyebrow">AI PREDICTION RESULT</span>
+            <h2>Your Crop Yield Estimate</h2>
+
+            <div class="result-card">
+                <p>Predicted Yield</p>
+                <h3 id="predictedYield">--</h3>
+                <span id="yieldUnit">Source dataset units</span>
+
+                <div class="category-badge" id="yieldCategory">--</div>
+
+                <p class="result-note" id="resultNote"></p>
+            </div>
+        </section>
+
+        
+        </section>
+
+        <!-- CROP IMPROVEMENT RECOMMENDATIONS -->
+        <section class="recommendation-section" id="recommendationSection" hidden>
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AI AGRICULTURAL INSIGHTS</span>
+                    <h2>Crop Improvement Recommendations</h2>
+                    <p>Compare your farm conditions with historical high-yield records.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-score-card">
+                <p>Historical Range Match Score</p>
+                <h3 id="recommendationScore">--%</h3>
+
+                <div class="score-progress">
+                    <div id="recommendationProgress"></div>
+                </div>
+
+                <p id="recommendationSummary"></p>
+            </div>
+
+            <h3 class="recommendation-subheading">Visual Factor Comparison</h3>
+
+<div class="recommendation-chart-container">
+    <canvas id="recommendationChart"></canvas>
+</div>
+
+<h3 class="recommendation-subheading">Detailed Factor Analysis</h3>
+
+<div id="recommendationList" class="recommendation-list"></div>
+
+            <div id="recommendationList" class="recommendation-list"></div>
+
+            <p id="recommendationDisclaimer" class="recommendation-disclaimer"></p>
+        </section>
+
+        <section class="about-section" id="about">
+
+            <span class="eyebrow">ABOUT THE PROJECT</span>
+            <h2>Technology Meets Agriculture</h2>
+            <p>
+                AgriPredictAI uses a Random Forest machine learning model
+                trained on historical agricultural records to estimate
+                crop yield from soil, weather, crop and farming input data.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AgriPredictAI. Built for smarter and sustainable agriculture.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
