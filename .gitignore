@@ -3,4 +3,3 @@
 venv/
 .venv/
 .env
-backend/models/*.joblib
