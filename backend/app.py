@@ -22,7 +22,7 @@ MODEL_DIR = os.path.join(BASE_DIR, "models")
 
 MODEL_PATH = os.path.join(
     MODEL_DIR,
-    "crop_yield_model.joblib"
+    "crop_yield_model_experiment.joblib"
 )
 
 BANDS_PATH = os.path.join(
@@ -30,10 +30,7 @@ BANDS_PATH = os.path.join(
     "yield_bands.json"
 )
 
-METRICS_PATH = os.path.join(
-    MODEL_DIR,
-    "metrics.json"
-)
+METRICS_PATH = os.path.join(MODEL_DIR, "metrics_experiment.json")
 
 
 # ==========================================

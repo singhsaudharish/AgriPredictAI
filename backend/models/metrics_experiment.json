@@ -1,0 +1,10 @@
+{
+    "model": "Random Forest Regressor",
+    "training_years": "1966-2012",
+    "testing_years": "2013-2017",
+    "training_records": 179988,
+    "testing_records": 18381,
+    "mae": 492.97,
+    "rmse": 860.49,
+    "r2_score": 0.7641
+}
