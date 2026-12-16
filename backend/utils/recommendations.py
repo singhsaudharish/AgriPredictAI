@@ -1,18 +1,18 @@
 
+import json
 import os
-import pandas as pd
 
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-DATASET_PATH = os.path.join(
-    BASE_DIR,
-    "..",
-    "data",
-    "crop_yield_dataset.csv"
+BASE_DIR = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
 )
 
-# Features to analyze
+REFERENCES_PATH = os.path.join(
+    BASE_DIR,
+    "models",
+    "crop_references.json"
+)
+
 ANALYSIS_FIELDS = [
     "Nitrogen",
     "Phosphorus",
@@ -28,48 +28,12 @@ ANALYSIS_FIELDS = [
 
 def load_crop_reference_data():
 
-    dataset = pd.read_csv(DATASET_PATH)
-
-    reference_data = {}
-
-    for crop in dataset["Crop"].dropna().unique():
-
-        crop_data = dataset[
-            dataset["Crop"] == crop
-        ].copy()
-
-        if crop_data.empty:
-            continue
-
-        # Use the upper third of historical yield records
-        high_yield_threshold = crop_data["Yield"].quantile(0.67)
-
-        high_yield_data = crop_data[
-            crop_data["Yield"] >= high_yield_threshold
-        ]
-
-        if high_yield_data.empty:
-            continue
-
-        reference_data[crop] = {}
-
-        for field in ANALYSIS_FIELDS:
-
-            values = pd.to_numeric(
-                high_yield_data[field],
-                errors="coerce"
-            ).dropna()
-
-            if values.empty:
-                continue
-
-            reference_data[crop][field] = {
-                "lower": float(values.quantile(0.10)),
-                "upper": float(values.quantile(0.90)),
-                "median": float(values.median()),
-            }
-
-    return reference_data
+    with open(
+        REFERENCES_PATH,
+        "r",
+        encoding="utf-8"
+    ) as file:
+        return json.load(file)
 
 
 CROP_REFERENCES = load_crop_reference_data()

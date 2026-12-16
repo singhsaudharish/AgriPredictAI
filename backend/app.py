@@ -54,24 +54,22 @@ with open(METRICS_PATH, "r", encoding="utf-8") as file:
     metrics = json.load(file)
 
 
-# Load dataset categories for frontend dropdowns
-DATASET_PATH = os.path.join(
-    os.path.dirname(__file__),
-    "../data/crop_yield_dataset.csv"
+# Load precomputed dataset categories for frontend dropdowns
+
+CATEGORIES_PATH = os.path.join(
+    MODEL_DIR,
+    "categories.json"
 )
 
-dataset_categories = pd.read_csv(
-    DATASET_PATH,
-    usecols=["Region", "Soil Type"]
-)
+with open(
+    CATEGORIES_PATH,
+    "r",
+    encoding="utf-8"
+) as file:
+    categories = json.load(file)
 
-SUPPORTED_REGIONS = sorted(
-    dataset_categories["Region"].dropna().unique().tolist()
-)
-
-SUPPORTED_SOIL_TYPES = sorted(
-    dataset_categories["Soil Type"].dropna().unique().tolist()
-)
+SUPPORTED_REGIONS = categories["regions"]
+SUPPORTED_SOIL_TYPES = categories["soil_types"]
 
 # ==========================================
 # 3. REQUIRED INPUT FEATURES
